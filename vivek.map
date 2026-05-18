@@ -1,0 +1,901 @@
+
+Allocating common symbols
+Common symbol       size              file
+
+global_rules_shadow
+                    0x630             obj/kern/libdwarf_frame.o
+ismp                0x4               obj/kern/mpconfig.o
+lapicaddr           0x8               obj/kern/lapic.o
+end_debug           0x8               obj/kern/init.o
+mydebug             0x58              obj/kern/kdebug.o
+panicstr            0x8               obj/kern/init.o
+boot_cr3            0x8               obj/kern/pmap.o
+mpentry_kstack      0x8               obj/kern/init.o
+cpus                0x3c0             obj/kern/mpconfig.o
+global_std_op       0x200             obj/kern/libdwarf_lineno.o
+lapic               0x8               obj/kern/lapic.o
+bootcpu             0x8               obj/kern/mpconfig.o
+global_rules        0x630             obj/kern/libdwarf_frame.o
+boot_pml4e          0x8               obj/kern/pmap.o
+ncpu                0x4               obj/kern/mpconfig.o
+npages              0x8               obj/kern/pmap.o
+pages               0x8               obj/kern/pmap.o
+percpu_kstacks      0x80000           obj/kern/mpconfig.o
+
+Discarded input sections
+
+ .note.GNU-stack
+                0x0000000000000000        0x0 obj/kern/init.o
+ .eh_frame      0x0000000000000000      0x110 obj/kern/init.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 obj/kern/console.o
+ .eh_frame      0x0000000000000000      0x258 obj/kern/console.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 obj/kern/monitor.o
+ .eh_frame      0x0000000000000000      0x158 obj/kern/monitor.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 obj/kern/pmap.o
+ .eh_frame      0x0000000000000000      0x448 obj/kern/pmap.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 obj/kern/env.o
+ .eh_frame      0x0000000000000000      0x258 obj/kern/env.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 obj/kern/kclock.o
+ .eh_frame      0x0000000000000000       0x58 obj/kern/kclock.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 obj/kern/picirq.o
+ .eh_frame      0x0000000000000000       0x58 obj/kern/picirq.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 obj/kern/printf.o
+ .eh_frame      0x0000000000000000       0x78 obj/kern/printf.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 obj/kern/trap.o
+ .eh_frame      0x0000000000000000      0x168 obj/kern/trap.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 obj/kern/sched.o
+ .eh_frame      0x0000000000000000       0x98 obj/kern/sched.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 obj/kern/syscall.o
+ .eh_frame      0x0000000000000000      0x1e8 obj/kern/syscall.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 obj/kern/kdebug.o
+ .eh_frame      0x0000000000000000       0x60 obj/kern/kdebug.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 obj/kern/printfmt.o
+ .eh_frame      0x0000000000000000      0x128 obj/kern/printfmt.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 obj/kern/readline.o
+ .eh_frame      0x0000000000000000       0x38 obj/kern/readline.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 obj/kern/string.o
+ .eh_frame      0x0000000000000000      0x238 obj/kern/string.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 obj/kern/libdwarf_rw.o
+ .eh_frame      0x0000000000000000      0x320 obj/kern/libdwarf_rw.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 obj/kern/libdwarf_frame.o
+ .eh_frame      0x0000000000000000      0x208 obj/kern/libdwarf_frame.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 obj/kern/libdwarf_lineno.o
+ .eh_frame      0x0000000000000000       0xb0 obj/kern/libdwarf_lineno.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 obj/kern/elf_rw.o
+ .eh_frame      0x0000000000000000       0xd8 obj/kern/elf_rw.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 obj/kern/mpconfig.o
+ .eh_frame      0x0000000000000000       0xc0 obj/kern/mpconfig.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 obj/kern/lapic.o
+ .eh_frame      0x0000000000000000       0xf8 obj/kern/lapic.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 obj/kern/spinlock.o
+ .eh_frame      0x0000000000000000       0xf0 obj/kern/spinlock.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+                0x0000000000100000                . = 0x100000
+
+.bootstrap      0x0000000000100000     0x7004
+ obj/kern/bootstrap.o(.text .data .bss)
+ .text          0x0000000000100000      0x115 obj/kern/bootstrap.o
+                0x0000000000100000                _head64
+                0x00000000001000e5                jumpto_longmode
+ *fill*         0x0000000000100115      0xeeb 
+ .data          0x0000000000101000     0x6004 obj/kern/bootstrap.o
+                0x0000000000102000                pml4phys
+                0x0000000000107000                multiboot_info
+ .bss           0x0000000000107004        0x0 obj/kern/bootstrap.o
+                0x0000008004200000                . = 0x8004200000
+
+.text           0x0000008004200000    0x17131 load address 0x0000000000200000
+ *(EXCLUDE_FILE(obj/kern/bootstrap.o) .text .stub .text.* .gnu.linkonce.t.*)
+ .text          0x0000008004200000       0x58 obj/kern/entry.o
+                0x000000800420000c                entry
+                0x000000000020000c                _start
+ .text          0x0000008004200058      0x6d7 obj/kern/init.o
+                0x0000008004200099                test_backtrace
+                0x000000800420011d                i386_init
+                0x0000008004200445                mp_main
+                0x000000800420050b                _panic
+                0x0000008004200642                _warn
+ .text          0x000000800420072f      0xb24 obj/kern/console.o
+                0x00000080042007bf                serial_intr
+                0x0000008004200fda                kbd_intr
+                0x00000080042010b4                cons_getc
+                0x00000080042011a8                cons_init
+                0x0000008004201201                cputchar
+                0x000000800420121f                getchar
+                0x0000008004201241                iscons
+ .text          0x0000008004201253     0x108a obj/kern/monitor.o
+                0x0000008004201253                mon_help
+                0x00000080042012ea                mon_kerninfo
+                0x0000008004201478                mon_backtrace
+                0x00000080042017ab                backtrace_lab1
+                0x0000008004201ab3                str_to_int
+                0x0000008004201be5                check_permission
+                0x0000008004201d71                showmapping
+                0x0000008004201ee4                change_permission
+                0x000000800420223c                monitor
+ .text          0x00000080042022dd     0x593c obj/kern/pmap.o
+                0x0000008004202424                restrictive_type
+                0x0000008004202d67                x64_vm_init
+                0x00000080042032fb                page_init
+                0x0000008004203557                page_alloc
+                0x000000800420361e                page_free
+                0x000000800420368b                page_decref
+                0x00000080042036cc                pml4e_walk
+                0x00000080042038cf                pdpe_walk
+                0x0000008004203ad2                pgdir_walk
+                0x0000008004203d1d                page_insert
+                0x0000008004203e43                page_lookup
+                0x0000008004203ed8                page_remove
+                0x0000008004203f53                tlb_invalidate
+                0x0000008004204024                mmio_map_region
+                0x00000080042040f4                user_mem_check
+                0x0000008004204258                user_mem_assert
+ .text          0x0000008004207c19     0x1677 obj/kern/env.o
+                0x0000008004207d7e                envid2env
+                0x0000008004207eeb                env_init
+                0x000000800420800a                env_init_percpu
+                0x0000008004208448                env_alloc
+                0x000000800420878c                load_icode
+                0x000000800420893d                env_create
+                0x000000800420898d                env_free
+                0x0000008004208ec9                env_destroy
+                0x0000008004208fbb                env_pop_tf
+                0x0000008004209098                env_run
+ .text          0x0000008004209290       0x7c obj/kern/kclock.o
+                0x0000008004209290                mc146818_read
+                0x00000080042092cc                mc146818_write
+ .text          0x000000800420930c      0x243 obj/kern/picirq.o
+                0x000000800420930c                pic_init
+                0x000000800420945e                irq_setmask_8259A
+ .text          0x000000800420954f      0x165 obj/kern/printf.o
+                0x000000800420957d                vcprintf
+                0x00000080042095dc                cprintf
+ .text          0x00000080042096b4     0x395e obj/kern/trap.o
+                0x0000008004209754                trap_init
+                0x000000800420bde0                trap_init_percpu
+                0x000000800420c1ba                print_trapframe
+                0x000000800420c4cb                print_regs
+                0x000000800420c8d1                trap
+                0x000000800420cc3b                page_fault_handler
+ .text          0x000000800420d012      0x1d6 obj/kern/trapentry.o
+                0x000000800420d012                jos64_divide
+                0x000000800420d01c                jos64_debug
+                0x000000800420d026                jos64_nmi
+                0x000000800420d030                jos64_breakpoint
+                0x000000800420d03a                jos64_overflow
+                0x000000800420d044                jos64_boundcheck
+                0x000000800420d04e                jos64_ill_opcode
+                0x000000800420d058                jos64_device
+                0x000000800420d062                jos64_doublefault
+                0x000000800420d06a                jos64_tss_segment
+                0x000000800420d072                jos64_stack
+                0x000000800420d07a                jos64_stackexception
+                0x000000800420d082                jos64_protectionfault
+                0x000000800420d08a                jos64_pagefault
+                0x000000800420d08e                jos64_fp_error
+                0x000000800420d094                jos64_align
+                0x000000800420d09a                jos64_mcheck
+                0x000000800420d0a0                jos64_simd_error
+                0x000000800420d0a6                jos64_systemcall
+                0x000000800420d0ac                jos64_irq32
+                0x000000800420d0b2                jos64_irq33
+                0x000000800420d0b8                jos64_irq34
+                0x000000800420d0be                jos64_irq35
+                0x000000800420d0c4                jos64_irq36
+                0x000000800420d0ca                jos64_irq37
+                0x000000800420d0d0                jos64_irq38
+                0x000000800420d0d6                jos64_irq39
+                0x000000800420d0dc                jos64_irq40
+                0x000000800420d0e2                jos64_irq41
+                0x000000800420d0e8                jos64_irq42
+                0x000000800420d0ee                jos64_irq43
+                0x000000800420d0f4                jos64_irq44
+                0x000000800420d0fa                jos64_irq45
+                0x000000800420d100                jos64_irq46
+                0x000000800420d106                jos64_irq47
+ .text          0x000000800420d1e8      0x45b obj/kern/sched.o
+                0x000000800420d22b                sched_yield
+                0x000000800420d425                sched_halt
+ .text          0x000000800420d643      0xd07 obj/kern/syscall.o
+                0x000000800420e14a                syscall
+ .text          0x000000800420e34a      0x96e obj/kern/kdebug.o
+                0x000000800420e34a                list_func_die
+                0x000000800420e8b5                debuginfo_rip
+ .text          0x000000800420ecb8      0xa71 obj/kern/printfmt.o
+                0x000000800420ef93                vprintfmt
+                0x000000800420f4ab                printfmt
+                0x000000800420f5ab                vsnprintf
+                0x000000800420f648                snprintf
+ .text          0x000000800420f729      0x14f obj/kern/readline.o
+                0x000000800420f729                readline
+ .text          0x000000800420f878      0x7c5 obj/kern/string.o
+                0x000000800420f878                strlen
+                0x000000800420f8a6                strnlen
+                0x000000800420f8e4                strcpy
+                0x000000800420f927                strcat
+                0x000000800420f976                strncpy
+                0x000000800420f9d6                strlcpy
+                0x000000800420fa46                strcmp
+                0x000000800420fa99                strncmp
+                0x000000800420fb0a                strchr
+                0x000000800420fb46                strfind
+                0x000000800420fb7d                memset
+                0x000000800420fc08                memmove
+                0x000000800420fd1f                memcpy
+                0x000000800420fd53                memcmp
+                0x000000800420fdc7                memfind
+                0x000000800420fe10                strtol
+                0x000000800420ffa2                strstr
+ .text          0x000000800421003d     0x1f4d obj/kern/libdwarf_rw.o
+                0x000000800421003d                _dwarf_read_lsb
+                0x0000008004210169                _dwarf_decode_lsb
+                0x000000800421028a                _dwarf_read_msb
+                0x000000800421043c                _dwarf_decode_msb
+                0x00000080042105eb                _dwarf_read_sleb128
+                0x000000800421068f                _dwarf_read_uleb128
+                0x000000800421070e                _dwarf_decode_sleb128
+                0x00000080042107a0                _dwarf_decode_uleb128
+                0x000000800421080d                _dwarf_read_string
+                0x000000800421089c                _dwarf_read_block
+                0x00000080042108e5                _dwarf_elf_get_byte_order
+                0x0000008004210953                _dwarf_elf_get_pointer_size
+                0x00000080042109bd                _dwarf_init
+                0x0000008004210a9f                _get_next_cu
+                0x0000008004210c3a                print_cu
+                0x0000008004210c71                _dwarf_abbrev_parse
+                0x0000008004210ef4                _dwarf_abbrev_find
+                0x0000008004211025                _dwarf_attr_init
+                0x00000080042116b6                dwarf_search_die_within_cu
+                0x00000080042119af                dwarf_offdie
+                0x0000008004211ab2                _dwarf_attr_find
+                0x0000008004211b45                dwarf_siblingof
+                0x0000008004211d89                dwarf_child
+                0x0000008004211f2d                _dwarf_find_section_enhanced
+ .text          0x0000008004211f8a     0x25a5 obj/kern/libdwarf_frame.o
+                0x0000008004211f8a                _dwarf_frame_params_init
+                0x0000008004211fca                dwarf_get_fde_at_pc
+                0x000000800421210a                _dwarf_frame_regtable_copy
+                0x00000080042130f6                _dwarf_frame_get_internal_table
+                0x00000080042133ae                dwarf_get_fde_info_for_all_regs
+                0x0000008004214173                _dwarf_frame_interal_table_init
+                0x0000008004214423                dwarf_set_frame_cfa_value
+                0x0000008004214453                _dwarf_frame_section_load_eh
+                0x0000008004214491                dwarf_init_eh_section
+ .text          0x000000800421452f      0xd4b obj/kern/libdwarf_lineno.o
+                0x0000008004214b8b                _dwarf_lineno_init
+                0x00000080042150ff                dwarf_srclines
+ .text          0x000000800421527a      0xd12 obj/kern/elf_rw.o
+                0x000000800421527a                _dwarf_find_section
+                0x00000080042152fa                find_debug_sections
+                0x00000080042155c3                read_section_headers
+                0x0000008004215d02                readseg
+                0x0000008004215e66                waitdisk
+                0x0000008004215e92                readsect
+ *fill*         0x0000008004215f8c        0x4 
+ .text          0x0000008004215f90       0xe7 obj/kern/mpentry.o
+                0x0000008004215f90                mpentry_start
+                0x0000008004216076                mpentry_end
+ .text          0x0000008004216077      0x7d5 obj/kern/mpconfig.o
+                0x000000800421654d                mp_init
+ .text          0x000000800421684c      0x473 obj/kern/lapic.o
+                0x000000800421688e                lapic_init
+                0x0000008004216a85                cpunum
+                0x0000008004216aba                lapic_eoi
+                0x0000008004216af5                lapic_startap
+                0x0000008004216c78                lapic_ipi
+ .text          0x0000008004216cbf      0x472 obj/kern/spinlock.o
+                0x0000008004216ddc                __spin_initlock
+                0x0000008004216e10                spin_lock
+                0x0000008004216ee7                spin_unlock
+                0x0000008004217131                PROVIDE (etext, .)
+
+.iplt           0x0000008004217140        0x0 load address 0x0000000000217140
+ .iplt          0x0000000000000000        0x0 obj/kern/bootstrap.o
+
+.rodata         0x0000008004217140     0x2b59 load address 0x0000000000217140
+ *(EXCLUDE_FILE(obj/kern/bootstrap.o) .rodata .rodata.* .gnu.linkonce.r.*)
+ .rodata        0x0000008004217140      0x106 obj/kern/init.o
+ .rodata        0x0000008004217246       0x29 obj/kern/console.o
+ *fill*         0x000000800421726f        0x1 
+ .rodata        0x0000008004217270      0x551 obj/kern/monitor.o
+ *fill*         0x00000080042177c1        0x7 
+ .rodata        0x00000080042177c8      0xe1c obj/kern/pmap.o
+ *fill*         0x00000080042185e4        0x4 
+ .rodata        0x00000080042185e8       0xdb obj/kern/env.o
+ .rodata        0x00000080042186c3       0x1a obj/kern/picirq.o
+ *fill*         0x00000080042186dd        0x3 
+ .rodata        0x00000080042186e0      0x500 obj/kern/trap.o
+ .rodata        0x0000008004218be0       0x61 obj/kern/sched.o
+ *fill*         0x0000008004218c41        0x7 
+ .rodata        0x0000008004218c48       0x97 obj/kern/syscall.o
+ *fill*         0x0000008004218cdf        0x1 
+ .rodata        0x0000008004218ce0      0x390 obj/kern/kdebug.o
+ *fill*         0x0000008004219070       0x10 
+ .rodata        0x0000008004219080      0x3c8 obj/kern/printfmt.o
+ .rodata        0x0000008004219448       0x13 obj/kern/readline.o
+ *fill*         0x000000800421945b        0x5 
+ .rodata        0x0000008004219460      0x1ab obj/kern/libdwarf_rw.o
+ *fill*         0x000000800421960b        0x5 
+ .rodata        0x0000008004219610      0x200 obj/kern/libdwarf_frame.o
+ .rodata        0x0000008004219810       0xc3 obj/kern/libdwarf_lineno.o
+ .rodata        0x00000080042198d3       0xa4 obj/kern/elf_rw.o
+ *fill*         0x0000008004219977        0x1 
+ .rodata        0x0000008004219978      0x1f9 obj/kern/mpconfig.o
+ *fill*         0x0000008004219b71        0x7 
+ .rodata        0x0000008004219b78       0x30 obj/kern/lapic.o
+ .rodata        0x0000008004219ba8       0xf1 obj/kern/spinlock.o
+
+.rela.dyn       0x0000008004219ca0        0x0 load address 0x0000000000219ca0
+ .rela.iplt     0x0000000000000000        0x0 obj/kern/bootstrap.o
+ .rela.text     0x0000000000000000        0x0 obj/kern/bootstrap.o
+ .rela.data     0x0000000000000000        0x0 obj/kern/bootstrap.o
+                0x000000800421a000                . = ALIGN (0x1000)
+
+.data           0x000000800421a000   0x146a66 load address 0x000000000021a000
+ *(EXCLUDE_FILE(obj/kern/bootstrap.o) .data)
+ .data          0x000000800421a000    0x10042 obj/kern/entry.o
+                0x000000800421a000                bootstack
+                0x000000800422a000                kernel_64
+                0x000000800422a000                bootstacktop
+                0x000000800422a038                gdtdesc_64
+ .data          0x000000800422a042        0x0 obj/kern/init.o
+ *fill*         0x000000800422a042       0x1e 
+ .data          0x000000800422a060      0x520 obj/kern/console.o
+ .data          0x000000800422a580       0x90 obj/kern/monitor.o
+ .data          0x000000800422a610        0x8 obj/kern/pmap.o
+ *fill*         0x000000800422a618        0x8 
+ .data          0x000000800422a620       0xb2 obj/kern/env.o
+                0x000000800422a620                gdt
+                0x000000800422a6c8                gdt_pd
+ .data          0x000000800422a6d2        0x0 obj/kern/kclock.o
+ .data          0x000000800422a6d2        0x2 obj/kern/picirq.o
+                0x000000800422a6d2                irq_mask_8259A
+ .data          0x000000800422a6d4        0x0 obj/kern/printf.o
+ .data          0x000000800422a6d4        0x0 obj/kern/trap.o
+ .data          0x000000800422a6d4        0x0 obj/kern/trapentry.o
+ .data          0x000000800422a6d4        0x0 obj/kern/sched.o
+ .data          0x000000800422a6d4        0x0 obj/kern/syscall.o
+ *fill*         0x000000800422a6d4        0x4 
+ .data          0x000000800422a6d8        0x8 obj/kern/kdebug.o
+                0x000000800422a6d8                dbg
+ .data          0x000000800422a6e0        0x0 obj/kern/printfmt.o
+ .data          0x000000800422a6e0        0x0 obj/kern/readline.o
+ .data          0x000000800422a6e0        0x0 obj/kern/string.o
+ .data          0x000000800422a6e0        0x0 obj/kern/libdwarf_rw.o
+ .data          0x000000800422a6e0       0x24 obj/kern/libdwarf_frame.o
+                0x000000800422a6e0                debug_frame_sec
+                0x000000800422a700                is_eh_frame
+ .data          0x000000800422a704        0x0 obj/kern/libdwarf_lineno.o
+ *fill*         0x000000800422a704       0x1c 
+ .data          0x000000800422a720       0xa0 obj/kern/elf_rw.o
+                0x000000800422a720                section_info
+ .data          0x000000800422a7c0        0x0 obj/kern/mpentry.o
+ .data          0x000000800422a7c0        0x0 obj/kern/mpconfig.o
+ .data          0x000000800422a7c0        0x0 obj/kern/lapic.o
+ .data          0x000000800422a7c0       0x68 obj/kern/spinlock.o
+                0x000000800422a7c0                kernel_lock
+ .data          0x000000800422a828     0x9731 obj/user/hello
+                0x000000800422a828                _binary_obj_user_hello_start
+                0x0000008004233f59                _binary_obj_user_hello_end
+ .data          0x0000008004233f59     0x92be obj/user/buggyhello
+                0x0000008004233f59                _binary_obj_user_buggyhello_start
+                0x000000800423d217                _binary_obj_user_buggyhello_end
+ .data          0x000000800423d217     0x9335 obj/user/buggyhello2
+                0x000000800423d217                _binary_obj_user_buggyhello2_start
+                0x000000800424654c                _binary_obj_user_buggyhello2_end
+ .data          0x000000800424654c     0x92bd obj/user/evilhello
+                0x000000800424654c                _binary_obj_user_evilhello_start
+                0x000000800424f809                _binary_obj_user_evilhello_end
+ .data          0x000000800424f809     0x938c obj/user/testbss
+                0x000000800424f809                _binary_obj_user_testbss_start
+                0x0000008004258b95                _binary_obj_user_testbss_end
+ .data          0x0000008004258b95     0x9308 obj/user/divzero
+                0x0000008004258b95                _binary_obj_user_divzero_start
+                0x0000008004261e9d                _binary_obj_user_divzero_end
+ .data          0x0000008004261e9d     0x92be obj/user/breakpoint
+                0x0000008004261e9d                _binary_obj_user_breakpoint_start
+                0x000000800426b15b                _binary_obj_user_breakpoint_end
+ .data          0x000000800426b15b     0x92bb obj/user/softint
+                0x000000800426b15b                _binary_obj_user_softint_start
+                0x0000008004274416                _binary_obj_user_softint_end
+ .data          0x0000008004274416     0x92be obj/user/badsegment
+                0x0000008004274416                _binary_obj_user_badsegment_start
+                0x000000800427d6d4                _binary_obj_user_badsegment_end
+ .data          0x000000800427d6d4     0x92bd obj/user/faultread
+                0x000000800427d6d4                _binary_obj_user_faultread_start
+                0x0000008004286991                _binary_obj_user_faultread_end
+ .data          0x0000008004286991     0x92db obj/user/faultreadkernel
+                0x0000008004286991                _binary_obj_user_faultreadkernel_start
+                0x000000800428fc6c                _binary_obj_user_faultreadkernel_end
+ .data          0x000000800428fc6c     0x92be obj/user/faultwrite
+                0x000000800428fc6c                _binary_obj_user_faultwrite_start
+                0x0000008004298f2a                _binary_obj_user_faultwrite_end
+ .data          0x0000008004298f2a     0x92dc obj/user/faultwritekernel
+                0x0000008004298f2a                _binary_obj_user_faultwritekernel_start
+                0x00000080042a2206                _binary_obj_user_faultwritekernel_end
+ .data          0x00000080042a2206     0x92e0 obj/user/idle
+                0x00000080042a2206                _binary_obj_user_idle_start
+                0x00000080042ab4e6                _binary_obj_user_idle_end
+ .data          0x00000080042ab4e6     0x9761 obj/user/yield
+                0x00000080042ab4e6                _binary_obj_user_yield_start
+                0x00000080042b4c47                _binary_obj_user_yield_end
+ .data          0x00000080042b4c47     0x9be9 obj/user/dumbfork
+                0x00000080042b4c47                _binary_obj_user_dumbfork_start
+                0x00000080042be830                _binary_obj_user_dumbfork_end
+ .data          0x00000080042be830     0xbf84 obj/user/stresssched
+                0x00000080042be830                _binary_obj_user_stresssched_start
+                0x00000080042ca7b4                _binary_obj_user_stresssched_end
+ .data          0x00000080042ca7b4     0x9e73 obj/user/faultdie
+                0x00000080042ca7b4                _binary_obj_user_faultdie_start
+                0x00000080042d4627                _binary_obj_user_faultdie_end
+ .data          0x00000080042d4627     0xb17b obj/user/faultregs
+                0x00000080042d4627                _binary_obj_user_faultregs_start
+                0x00000080042df7a2                _binary_obj_user_faultregs_end
+ .data          0x00000080042df7a2     0x9e95 obj/user/faultalloc
+                0x00000080042df7a2                _binary_obj_user_faultalloc_start
+                0x00000080042e9637                _binary_obj_user_faultalloc_end
+ .data          0x00000080042e9637     0x9ea0 obj/user/faultallocbad
+                0x00000080042e9637                _binary_obj_user_faultallocbad_start
+                0x00000080042f34d7                _binary_obj_user_faultallocbad_end
+ .data          0x00000080042f34d7     0x9bb7 obj/user/faultnostack
+                0x00000080042f34d7                _binary_obj_user_faultnostack_start
+                0x00000080042fd08e                _binary_obj_user_faultnostack_end
+ .data          0x00000080042fd08e     0x92db obj/user/faultbadhandler
+                0x00000080042fd08e                _binary_obj_user_faultbadhandler_start
+                0x0000008004306369                _binary_obj_user_faultbadhandler_end
+ .data          0x0000008004306369     0x92dc obj/user/faultevilhandler
+                0x0000008004306369                _binary_obj_user_faultevilhandler_start
+                0x000000800430f645                _binary_obj_user_faultevilhandler_end
+ .data          0x000000800430f645     0xaba4 obj/user/forktree
+                0x000000800430f645                _binary_obj_user_forktree_start
+                0x000000800431a1e9                _binary_obj_user_forktree_end
+ .data          0x000000800431a1e9     0xc878 obj/user/sendpage
+                0x000000800431a1e9                _binary_obj_user_sendpage_start
+                0x0000008004326a61                _binary_obj_user_sendpage_end
+ .data          0x0000008004326a61     0xaa05 obj/user/spin
+                0x0000008004326a61                _binary_obj_user_spin_start
+                0x0000008004331466                _binary_obj_user_spin_end
+ .data          0x0000008004331466     0xa121 obj/user/fairness
+                0x0000008004331466                _binary_obj_user_fairness_start
+                0x000000800433b587                _binary_obj_user_fairness_end
+ .data          0x000000800433b587     0xc3c6 obj/user/pingpong
+                0x000000800433b587                _binary_obj_user_pingpong_start
+                0x000000800434794d                _binary_obj_user_pingpong_end
+ .data          0x000000800434794d     0xc823 obj/user/pingpongs
+                0x000000800434794d                _binary_obj_user_pingpongs_start
+                0x0000008004354170                _binary_obj_user_pingpongs_end
+ .data          0x0000008004354170     0xc8f6 obj/user/primes
+                0x0000008004354170                _binary_obj_user_primes_start
+                0x0000008004360a66                _binary_obj_user_primes_end
+                0x0000008004360a66                PROVIDE (edata, .)
+
+.igot.plt       0x0000008004360a68        0x0 load address 0x0000000000360a68
+ .igot.plt      0x0000000000000000        0x0 obj/kern/bootstrap.o
+
+.bss            0x0000008004361000    0x84010 load address 0x0000000000361000
+ *(EXCLUDE_FILE(obj/kern/bootstrap.o) .bss)
+ .bss           0x0000008004361000        0x0 obj/kern/entry.o
+ .bss           0x0000008004361000        0x0 obj/kern/init.o
+ .bss           0x0000008004361000      0x22c obj/kern/console.o
+ .bss           0x000000800436122c        0x0 obj/kern/monitor.o
+ *fill*         0x000000800436122c        0x4 
+ .bss           0x0000008004361230       0x20 obj/kern/pmap.o
+ .bss           0x0000008004361250       0x10 obj/kern/env.o
+                0x0000008004361250                envs
+ .bss           0x0000008004361260        0x0 obj/kern/kclock.o
+ .bss           0x0000008004361260        0x1 obj/kern/picirq.o
+ .bss           0x0000008004361261        0x0 obj/kern/printf.o
+ *fill*         0x0000008004361261       0x1f 
+ .bss           0x0000008004361280     0x1090 obj/kern/trap.o
+                0x0000008004361280                idt
+                0x0000008004362280                idt_pd
+ .bss           0x0000008004362310        0x0 obj/kern/trapentry.o
+ .bss           0x0000008004362310        0x0 obj/kern/sched.o
+ .bss           0x0000008004362310        0x0 obj/kern/syscall.o
+ .bss           0x0000008004362310        0x8 obj/kern/kdebug.o
+ .bss           0x0000008004362318        0x0 obj/kern/printfmt.o
+ *fill*         0x0000008004362318        0x8 
+ .bss           0x0000008004362320      0x400 obj/kern/readline.o
+ .bss           0x0000008004362720        0x0 obj/kern/string.o
+ .bss           0x0000008004362720        0x0 obj/kern/libdwarf_rw.o
+ .bss           0x0000008004362720       0x68 obj/kern/libdwarf_frame.o
+                0x0000008004362720                global_rt_table
+                0x0000008004362760                global_rt_table_shadow
+ .bss           0x0000008004362788        0x0 obj/kern/libdwarf_lineno.o
+ .bss           0x0000008004362788        0x0 obj/kern/elf_rw.o
+ .bss           0x0000008004362788        0x0 obj/kern/mpentry.o
+ .bss           0x0000008004362788        0x0 obj/kern/mpconfig.o
+ .bss           0x0000008004362788        0x0 obj/kern/lapic.o
+ .bss           0x0000008004362788        0x0 obj/kern/spinlock.o
+ COMMON         0x0000008004362788       0x18 obj/kern/init.o
+                0x0000008004362788                end_debug
+                0x0000008004362790                panicstr
+                0x0000008004362798                mpentry_kstack
+ COMMON         0x00000080043627a0       0x20 obj/kern/pmap.o
+                0x00000080043627a0                boot_cr3
+                0x00000080043627a8                boot_pml4e
+                0x00000080043627b0                npages
+                0x00000080043627b8                pages
+ COMMON         0x00000080043627c0       0x58 obj/kern/kdebug.o
+                0x00000080043627c0                mydebug
+ *fill*         0x0000008004362818        0x8 
+ COMMON         0x0000008004362820      0xc70 obj/kern/libdwarf_frame.o
+                0x0000008004362820                global_rules_shadow
+                0x0000008004362e60                global_rules
+ *fill*         0x0000008004363490       0x10 
+ COMMON         0x00000080043634a0      0x200 obj/kern/libdwarf_lineno.o
+                0x00000080043634a0                global_std_op
+ *fill*         0x00000080043636a0      0x960 
+ COMMON         0x0000008004364000    0x81000 obj/kern/mpconfig.o
+                0x0000008004364000                ismp
+                0x0000008004364020                cpus
+                0x00000080043643e0                bootcpu
+                0x00000080043643e8                ncpu
+                0x0000008004365000                percpu_kstacks
+ COMMON         0x00000080043e5000       0x10 obj/kern/lapic.o
+                0x00000080043e5000                lapicaddr
+                0x00000080043e5008                lapic
+                0x00000080043e5010                PROVIDE (end, .)
+
+.debug
+ *(.debug)
+
+.line
+ *(.line)
+
+.debug_srcinfo
+ *(.debug_srcinfo)
+
+.debug_sfnames
+ *(.debug_sfnames)
+
+.debug_aranges  0x0000000000000000      0x4e0
+ *(.debug_aranges)
+ .debug_aranges
+                0x0000000000000000       0x30 obj/kern/bootstrap.o
+ .debug_aranges
+                0x0000000000000030       0x30 obj/kern/entry.o
+ .debug_aranges
+                0x0000000000000060       0x30 obj/kern/init.o
+ .debug_aranges
+                0x0000000000000090       0x30 obj/kern/console.o
+ .debug_aranges
+                0x00000000000000c0       0x30 obj/kern/monitor.o
+ .debug_aranges
+                0x00000000000000f0       0x30 obj/kern/pmap.o
+ .debug_aranges
+                0x0000000000000120       0x30 obj/kern/env.o
+ .debug_aranges
+                0x0000000000000150       0x30 obj/kern/kclock.o
+ .debug_aranges
+                0x0000000000000180       0x30 obj/kern/picirq.o
+ .debug_aranges
+                0x00000000000001b0       0x30 obj/kern/printf.o
+ .debug_aranges
+                0x00000000000001e0       0x30 obj/kern/trap.o
+ .debug_aranges
+                0x0000000000000210       0x30 obj/kern/trapentry.o
+ .debug_aranges
+                0x0000000000000240       0x30 obj/kern/sched.o
+ .debug_aranges
+                0x0000000000000270       0x30 obj/kern/syscall.o
+ .debug_aranges
+                0x00000000000002a0       0x30 obj/kern/kdebug.o
+ .debug_aranges
+                0x00000000000002d0       0x30 obj/kern/printfmt.o
+ .debug_aranges
+                0x0000000000000300       0x30 obj/kern/readline.o
+ .debug_aranges
+                0x0000000000000330       0x30 obj/kern/string.o
+ .debug_aranges
+                0x0000000000000360       0x30 obj/kern/libdwarf_rw.o
+ .debug_aranges
+                0x0000000000000390       0x30 obj/kern/libdwarf_frame.o
+ .debug_aranges
+                0x00000000000003c0       0x30 obj/kern/libdwarf_lineno.o
+ .debug_aranges
+                0x00000000000003f0       0x30 obj/kern/elf_rw.o
+ .debug_aranges
+                0x0000000000000420       0x30 obj/kern/mpentry.o
+ .debug_aranges
+                0x0000000000000450       0x30 obj/kern/mpconfig.o
+ .debug_aranges
+                0x0000000000000480       0x30 obj/kern/lapic.o
+ .debug_aranges
+                0x00000000000004b0       0x30 obj/kern/spinlock.o
+
+.debug_pubnames
+ *(.debug_pubnames)
+
+.debug_info     0x0000000000000000     0xf71d
+ *(.debug_info .gnu.linkonce.wi.*)
+ .debug_info    0x0000000000000000       0x64 obj/kern/bootstrap.o
+ .debug_info    0x0000000000000064       0x60 obj/kern/entry.o
+ .debug_info    0x00000000000000c4      0xa6a obj/kern/init.o
+ .debug_info    0x0000000000000b2e      0xca6 obj/kern/console.o
+ .debug_info    0x00000000000017d4      0xb3a obj/kern/monitor.o
+ .debug_info    0x000000000000230e     0x206e obj/kern/pmap.o
+ .debug_info    0x000000000000437c     0x1267 obj/kern/env.o
+ .debug_info    0x00000000000055e3      0x1ee obj/kern/kclock.o
+ .debug_info    0x00000000000057d1      0x40c obj/kern/picirq.o
+ .debug_info    0x0000000000005bdd      0x1ec obj/kern/printf.o
+ .debug_info    0x0000000000005dc9      0xe2b obj/kern/trap.o
+ .debug_info    0x0000000000006bf4       0x64 obj/kern/trapentry.o
+ .debug_info    0x0000000000006c58      0x7e4 obj/kern/sched.o
+ .debug_info    0x000000000000743c      0xb64 obj/kern/syscall.o
+ .debug_info    0x0000000000007fa0     0x10d3 obj/kern/kdebug.o
+ .debug_info    0x0000000000009073      0x5ae obj/kern/printfmt.o
+ .debug_info    0x0000000000009621       0xdc obj/kern/readline.o
+ .debug_info    0x00000000000096fd      0x6a6 obj/kern/string.o
+ .debug_info    0x0000000000009da3     0x1417 obj/kern/libdwarf_rw.o
+ .debug_info    0x000000000000b1ba     0x10b3 obj/kern/libdwarf_frame.o
+ .debug_info    0x000000000000c26d      0xddf obj/kern/libdwarf_lineno.o
+ .debug_info    0x000000000000d04c      0x96b obj/kern/elf_rw.o
+ .debug_info    0x000000000000d9b7       0x62 obj/kern/mpentry.o
+ .debug_info    0x000000000000da19      0xbca obj/kern/mpconfig.o
+ .debug_info    0x000000000000e5e3      0x806 obj/kern/lapic.o
+ .debug_info    0x000000000000ede9      0x934 obj/kern/spinlock.o
+
+.debug_abbrev   0x0000000000000000     0x2b79
+ *(.debug_abbrev)
+ .debug_abbrev  0x0000000000000000       0x14 obj/kern/bootstrap.o
+ .debug_abbrev  0x0000000000000014       0x14 obj/kern/entry.o
+ .debug_abbrev  0x0000000000000028      0x23f obj/kern/init.o
+ .debug_abbrev  0x0000000000000267      0x2c8 obj/kern/console.o
+ .debug_abbrev  0x000000000000052f      0x25f obj/kern/monitor.o
+ .debug_abbrev  0x000000000000078e      0x324 obj/kern/pmap.o
+ .debug_abbrev  0x0000000000000ab2      0x31e obj/kern/env.o
+ .debug_abbrev  0x0000000000000dd0      0x102 obj/kern/kclock.o
+ .debug_abbrev  0x0000000000000ed2       0xd6 obj/kern/picirq.o
+ .debug_abbrev  0x0000000000000fa8       0xef obj/kern/printf.o
+ .debug_abbrev  0x0000000000001097      0x30f obj/kern/trap.o
+ .debug_abbrev  0x00000000000013a6       0x14 obj/kern/trapentry.o
+ .debug_abbrev  0x00000000000013ba      0x1b7 obj/kern/sched.o
+ .debug_abbrev  0x0000000000001571      0x205 obj/kern/syscall.o
+ .debug_abbrev  0x0000000000001776      0x1f6 obj/kern/kdebug.o
+ .debug_abbrev  0x000000000000196c      0x1f3 obj/kern/printfmt.o
+ .debug_abbrev  0x0000000000001b5f       0x95 obj/kern/readline.o
+ .debug_abbrev  0x0000000000001bf4      0x115 obj/kern/string.o
+ .debug_abbrev  0x0000000000001d09      0x1f8 obj/kern/libdwarf_rw.o
+ .debug_abbrev  0x0000000000001f01      0x22e obj/kern/libdwarf_frame.o
+ .debug_abbrev  0x000000000000212f      0x214 obj/kern/libdwarf_lineno.o
+ .debug_abbrev  0x0000000000002343      0x1e0 obj/kern/elf_rw.o
+ .debug_abbrev  0x0000000000002523       0x14 obj/kern/mpentry.o
+ .debug_abbrev  0x0000000000002537      0x22e obj/kern/mpconfig.o
+ .debug_abbrev  0x0000000000002765      0x1d5 obj/kern/lapic.o
+ .debug_abbrev  0x000000000000293a      0x23f obj/kern/spinlock.o
+
+.debug_line     0x0000000000000000     0x3a97
+ *(.debug_line)
+ .debug_line    0x0000000000000000       0x99 obj/kern/bootstrap.o
+ .debug_line    0x0000000000000099       0x51 obj/kern/entry.o
+ .debug_line    0x00000000000000ea      0x194 obj/kern/init.o
+ .debug_line    0x000000000000027e      0x2a0 obj/kern/console.o
+ .debug_line    0x000000000000051e      0x29f obj/kern/monitor.o
+ .debug_line    0x00000000000007bd      0xd6c obj/kern/pmap.o
+ .debug_line    0x0000000000001529      0x3c3 obj/kern/env.o
+ .debug_line    0x00000000000018ec       0x86 obj/kern/kclock.o
+ .debug_line    0x0000000000001972       0x9d obj/kern/picirq.o
+ .debug_line    0x0000000000001a0f       0x7f obj/kern/printf.o
+ .debug_line    0x0000000000001a8e      0x2eb obj/kern/trap.o
+ .debug_line    0x0000000000001d79       0x80 obj/kern/trapentry.o
+ .debug_line    0x0000000000001df9      0x169 obj/kern/sched.o
+ .debug_line    0x0000000000001f62      0x212 obj/kern/syscall.o
+ .debug_line    0x0000000000002174      0x196 obj/kern/kdebug.o
+ .debug_line    0x000000000000230a      0x29e obj/kern/printfmt.o
+ .debug_line    0x00000000000025a8       0x7a obj/kern/readline.o
+ .debug_line    0x0000000000002622      0x1e8 obj/kern/string.o
+ .debug_line    0x000000000000280a      0x45a obj/kern/libdwarf_rw.o
+ .debug_line    0x0000000000002c64      0x502 obj/kern/libdwarf_frame.o
+ .debug_line    0x0000000000003166      0x208 obj/kern/libdwarf_lineno.o
+ .debug_line    0x000000000000336e      0x229 obj/kern/elf_rw.o
+ .debug_line    0x0000000000003597       0x74 obj/kern/mpentry.o
+ .debug_line    0x000000000000360b      0x1c7 obj/kern/mpconfig.o
+ .debug_line    0x00000000000037d2      0x15e obj/kern/lapic.o
+ .debug_line    0x0000000000003930      0x167 obj/kern/spinlock.o
+
+.debug_frame
+ *(.debug_frame)
+
+.debug_str      0x0000000000000000     0x2849
+ *(.debug_str)
+ .debug_str     0x0000000000000000      0x589 obj/kern/init.o
+                                        0x611 (size before relaxing)
+ .debug_str     0x0000000000000589      0x14e obj/kern/console.o
+                                        0x2bc (size before relaxing)
+ .debug_str     0x00000000000006d7      0x17f obj/kern/monitor.o
+                                        0x4aa (size before relaxing)
+ .debug_str     0x0000000000000856      0x4c4 obj/kern/pmap.o
+                                        0xa02 (size before relaxing)
+ .debug_str     0x0000000000000d1a      0x2af obj/kern/env.o
+                                        0x883 (size before relaxing)
+ .debug_str     0x0000000000000fc9       0x31 obj/kern/kclock.o
+                                        0x179 (size before relaxing)
+ .debug_str     0x0000000000000ffa       0x2d obj/kern/picirq.o
+                                        0x1a4 (size before relaxing)
+ .debug_str     0x0000000000001027       0x17 obj/kern/printf.o
+                                        0x1ae (size before relaxing)
+ .debug_str     0x000000000000103e      0x193 obj/kern/trap.o
+                                        0x769 (size before relaxing)
+ .debug_str     0x00000000000011d1       0x29 obj/kern/sched.o
+                                        0x55c (size before relaxing)
+ .debug_str     0x00000000000011fa      0x1d7 obj/kern/syscall.o
+                                        0x726 (size before relaxing)
+ .debug_str     0x00000000000013d1      0x797 obj/kern/kdebug.o
+                                        0xd72 (size before relaxing)
+ .debug_str     0x0000000000001b68       0x99 obj/kern/printfmt.o
+                                        0x2ce (size before relaxing)
+ .debug_str     0x0000000000001c01       0x27 obj/kern/readline.o
+                                        0x104 (size before relaxing)
+ .debug_str     0x0000000000001c28       0x9e obj/kern/string.o
+                                        0x207 (size before relaxing)
+ .debug_str     0x0000000000001cc6      0x262 obj/kern/libdwarf_rw.o
+                                        0xbf1 (size before relaxing)
+ .debug_str     0x0000000000001f28      0x44e obj/kern/libdwarf_frame.o
+                                        0xb5a (size before relaxing)
+ .debug_str     0x0000000000002376      0x1bd obj/kern/libdwarf_lineno.o
+                                        0xb98 (size before relaxing)
+ .debug_str     0x0000000000002533      0x1b2 obj/kern/elf_rw.o
+                                        0x461 (size before relaxing)
+ .debug_str     0x00000000000026e5       0xbe obj/kern/mpconfig.o
+                                        0x5be (size before relaxing)
+ .debug_str     0x00000000000027a3       0x59 obj/kern/lapic.o
+                                        0x513 (size before relaxing)
+ .debug_str     0x00000000000027fc       0x4d obj/kern/spinlock.o
+                                        0x5a3 (size before relaxing)
+
+.debug_loc      0x0000000000000000     0x5014
+ *(.debug_loc)
+ .debug_loc     0x0000000000000000      0x2c4 obj/kern/init.o
+ .debug_loc     0x00000000000002c4      0x6c0 obj/kern/console.o
+ .debug_loc     0x0000000000000984      0x3c0 obj/kern/monitor.o
+ .debug_loc     0x0000000000000d44      0xc00 obj/kern/pmap.o
+ .debug_loc     0x0000000000001944      0x638 obj/kern/env.o
+ .debug_loc     0x0000000000001f7c       0xc0 obj/kern/kclock.o
+ .debug_loc     0x000000000000203c       0xc0 obj/kern/picirq.o
+ .debug_loc     0x00000000000020fc      0x120 obj/kern/printf.o
+ .debug_loc     0x000000000000221c      0x3ac obj/kern/trap.o
+ .debug_loc     0x00000000000025c8      0x180 obj/kern/sched.o
+ .debug_loc     0x0000000000002748      0x52c obj/kern/syscall.o
+ .debug_loc     0x0000000000002c74       0xc0 obj/kern/kdebug.o
+ .debug_loc     0x0000000000002d34      0x300 obj/kern/printfmt.o
+ .debug_loc     0x0000000000003034       0x60 obj/kern/readline.o
+ .debug_loc     0x0000000000003094      0x660 obj/kern/string.o
+ .debug_loc     0x00000000000036f4      0x900 obj/kern/libdwarf_rw.o
+ .debug_loc     0x0000000000003ff4      0x5a0 obj/kern/libdwarf_frame.o
+ .debug_loc     0x0000000000004594      0x180 obj/kern/libdwarf_lineno.o
+ .debug_loc     0x0000000000004714      0x240 obj/kern/elf_rw.o
+ .debug_loc     0x0000000000004954      0x1e0 obj/kern/mpconfig.o
+ .debug_loc     0x0000000000004b34      0x2a0 obj/kern/lapic.o
+ .debug_loc     0x0000000000004dd4      0x240 obj/kern/spinlock.o
+
+.comment        0x0000000000000000       0x2b
+ .comment       0x0000000000000000       0x2b obj/kern/init.o
+                                         0x2c (size before relaxing)
+ .comment       0x0000000000000000       0x2c obj/kern/console.o
+ .comment       0x0000000000000000       0x2c obj/kern/monitor.o
+ .comment       0x0000000000000000       0x2c obj/kern/pmap.o
+ .comment       0x0000000000000000       0x2c obj/kern/env.o
+ .comment       0x0000000000000000       0x2c obj/kern/kclock.o
+ .comment       0x0000000000000000       0x2c obj/kern/picirq.o
+ .comment       0x0000000000000000       0x2c obj/kern/printf.o
+ .comment       0x0000000000000000       0x2c obj/kern/trap.o
+ .comment       0x0000000000000000       0x2c obj/kern/sched.o
+ .comment       0x0000000000000000       0x2c obj/kern/syscall.o
+ .comment       0x0000000000000000       0x2c obj/kern/kdebug.o
+ .comment       0x0000000000000000       0x2c obj/kern/printfmt.o
+ .comment       0x0000000000000000       0x2c obj/kern/readline.o
+ .comment       0x0000000000000000       0x2c obj/kern/string.o
+ .comment       0x0000000000000000       0x2c obj/kern/libdwarf_rw.o
+ .comment       0x0000000000000000       0x2c obj/kern/libdwarf_frame.o
+ .comment       0x0000000000000000       0x2c obj/kern/libdwarf_lineno.o
+ .comment       0x0000000000000000       0x2c obj/kern/elf_rw.o
+ .comment       0x0000000000000000       0x2c obj/kern/mpconfig.o
+ .comment       0x0000000000000000       0x2c obj/kern/lapic.o
+ .comment       0x0000000000000000       0x2c obj/kern/spinlock.o
+
+.debug_macinfo
+ *(.debug_macinfo)
+
+.debug_weaknames
+ *(.debug_weaknames)
+
+.debug_funcnames
+ *(.debug_funcnames)
+
+.debug_typenames
+ *(.debug_typenames)
+
+.debug_varnames
+ *(.debug_varnames)
+
+/DISCARD/
+ *(.eh_frame .note.GNU-stack)
+LOAD obj/kern/entry.o
+LOAD obj/kern/bootstrap.o
+LOAD obj/kern/init.o
+LOAD obj/kern/console.o
+LOAD obj/kern/monitor.o
+LOAD obj/kern/pmap.o
+LOAD obj/kern/env.o
+LOAD obj/kern/kclock.o
+LOAD obj/kern/picirq.o
+LOAD obj/kern/printf.o
+LOAD obj/kern/trap.o
+LOAD obj/kern/trapentry.o
+LOAD obj/kern/sched.o
+LOAD obj/kern/syscall.o
+LOAD obj/kern/kdebug.o
+LOAD obj/kern/printfmt.o
+LOAD obj/kern/readline.o
+LOAD obj/kern/string.o
+LOAD obj/kern/libdwarf_rw.o
+LOAD obj/kern/libdwarf_frame.o
+LOAD obj/kern/libdwarf_lineno.o
+LOAD obj/kern/elf_rw.o
+LOAD obj/kern/mpentry.o
+LOAD obj/kern/mpconfig.o
+LOAD obj/kern/lapic.o
+LOAD obj/kern/spinlock.o
+LOAD /usr/lib/gcc/i686-linux-gnu/4.8/libgcc.a
+TARGET(binary)
+LOAD obj/user/hello
+LOAD obj/user/buggyhello
+LOAD obj/user/buggyhello2
+LOAD obj/user/evilhello
+LOAD obj/user/testbss
+LOAD obj/user/divzero
+LOAD obj/user/breakpoint
+LOAD obj/user/softint
+LOAD obj/user/badsegment
+LOAD obj/user/faultread
+LOAD obj/user/faultreadkernel
+LOAD obj/user/faultwrite
+LOAD obj/user/faultwritekernel
+LOAD obj/user/idle
+LOAD obj/user/yield
+LOAD obj/user/dumbfork
+LOAD obj/user/stresssched
+LOAD obj/user/faultdie
+LOAD obj/user/faultregs
+LOAD obj/user/faultalloc
+LOAD obj/user/faultallocbad
+LOAD obj/user/faultnostack
+LOAD obj/user/faultbadhandler
+LOAD obj/user/faultevilhandler
+LOAD obj/user/forktree
+LOAD obj/user/sendpage
+LOAD obj/user/spin
+LOAD obj/user/fairness
+LOAD obj/user/pingpong
+LOAD obj/user/pingpongs
+LOAD obj/user/primes
+OUTPUT(obj/kern/kernel elf64-x86-64)
